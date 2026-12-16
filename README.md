@@ -1,6 +1,8 @@
-# AI Text Detection: Human, AI, and AI-Human Text
+# A Multi-Feature Fusion Framework for AI Generated Text Detection in the One Health Context
 
-This repository implements a multi-feature framework for classifying documents into three classes: **Human**, **AI**, and **AI-Human**. It combines Binoculars-based features extracted from overlapping two-sentence blocks, document-level linguistic features, and TF-IDF representations. A Random Forest classifier is trained and evaluated over multiple random seeds.
+##Abstract
+
+Large language models (LLMs) can generate realistic and coherent text, raising concerns about information integrity in One Health surveillance. Within this context, Event-Based Surveillance (EBS) plays an important role in identifying emerging health threats across human, animal, and environmental domains by monitoring unstructured online sources, such as news articles.The growing presence of AI-generated and AI-transformed content challenges the reliability of these sources. Existing AI-text detectors mainly focus on binary classification (human vs. AI), overlooking texts resulting from human-AI collaboration. To address this limitation, we propose a multi-feature fusion framework for three-class AI-text detection, distinguishing human-written, AI-generated, and human-AI collaborative texts. The framework combines local generation signals extracted using binoculars, document-level linguistic properties, and lexical features based on TF-IDF. We evaluate the approach on four domain-specific One Health datasets covering medical, plant health, animal health, and unspecified disease-related content. Experimental results indicate that Random Forest achieves weighted F1-scores ranging from 68.9% to 92.7%, outperforming domain-specific pre-trained language models and supervised and zero-shot detectors, although improvements remain limited on some datasets. Moreover, ablation experiments show that using all three types of signals together offers the best overall performance, especially on human-AI collaborative texts. This combination offers complementary detection signals of heterogeneous AI-generated and collaborative texts. These results demonstrate the potential of multi-feature fusion for AI-text detection in One Health EBS.
 
 ## 1. Classes
 
@@ -12,9 +14,7 @@ This repository implements a multi-feature framework for classifying documents i
 
 ## 2. Framework
 
-Each document is split into sentences and then into overlapping blocks of two consecutive sentences. Each block receives a Binoculars score using a selected observer/performer model pair. Block scores are aggregated into 15 numerical features. The framework additionally extracts 18 linguistic features and up to 5,000 TF-IDF unigram/bigram features. These representations are combined and passed to a Random Forest classifier.
-
-Lower Binoculars scores are treated as more AI-like by the block-level rule. The block-level threshold is configurable for each dataset and model pair; it is not hard-coded in the feature extraction functions.
+![Description de l'image](images/mon_image.png)
 
 ## 3. Repository structure
 
