@@ -272,20 +272,3 @@ print(score, prediction)
 ```
 
 The old `mode="low-fpr"` and `mode="accuracy"` arguments remain only for backward compatibility with the original Falcon thresholds. For experiments with other model pairs or datasets, pass an explicit calibrated `threshold`.
-
-## 13. Methodological and implementation notes
-
-- The current Binoculars implementation checks that observer and performer tokenizers have identical vocabularies. This is a strict compatibility requirement.
-- The block threshold is applied to each block score using `score < block_threshold`. It affects the block indicators and the corresponding aggregated features; it does not modify the underlying Binoculars scores.
-- `binoculars_threshold` is used by the standalone binary `Binoculars.predict()` decision. The three-class Random Forest pipeline uses the block-derived features and does not use that binary prediction as its classifier output.
-- The linguistic feature extractor uses English NLP resources (`en_core_web_sm` and NLTK sentence tokenization). Adapt it before applying the pipeline to other languages.
-- LLM-based detectors are imperfect and may produce false positives/negatives. Predictions are not definitive proof of authorship.
-- Check model licences, terms of use, access requirements, and the licences of external code before redistributing or using model weights.
-
-## 14. Reference
-
-Hans et al., *Spotting LLMs With Binoculars: Zero-Shot Detection of Machine-Generated Text*, ICML 2024. https://arxiv.org/abs/2401.12070
-
-## 15. License
-
-See the `LICENSE` file. Verify that copyright and attribution details are correct before publishing the repository.
