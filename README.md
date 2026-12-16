@@ -145,13 +145,10 @@ Training and test files can be CSV or Excel (`.csv`, `.xlsx`, `.xls`) and must c
 | `text` | Document text. |
 | `label` | Class ID (`0`, `1`, `2`) or accepted class name. |
 
-A `target` column is accepted as an alias for `label`. Accepted text labels include `Human`, `AI`, `AI-Human`, `Human-AI`, and `Mixed` (case-insensitive). The mapping is defined in `ai_text_detection/data.py`.
-
-Keep the train/test split independent. TF-IDF is fitted on the training split only. Threshold calibration should use a separate validation split, not the final test set.
 
 ## 8. Running the pipeline
 
-### 8.1 Using a named pair
+### Using a named pair
 
 Falcon:
 
@@ -175,46 +172,6 @@ python scripts/train.py \
   --output-dir outputs
 ```
 
-### 8.2 Supplying model identifiers directly
-
-```bash
-python scripts/train.py \
-  --train data/train.xlsx \
-  --test data/test.xlsx \
-  --dataset-name YOUR_DATASET_NAME \
-  --observer google/gemma-3-4b-pt \
-  --performer google/gemma-3-4b-it
-```
-
-When both a pair alias and explicit model IDs are supplied, explicit `--observer`/`--performer` values take precedence.
-
-### 8.3 Overriding thresholds from the command line
-
-```bash
-python scripts/train.py \
-  --train data/train.xlsx \
-  --test data/test.xlsx \
-  --dataset-name YOUR_DATASET_NAME \
-  --model-pair gemma3-4b \
-  --threshold YOUR_BINOCULARS_THRESHOLD \
-  --block-threshold YOUR_BLOCK_THRESHOLD
-```
-
-Replace the placeholders with calibrated numeric values. CLI overrides take precedence over the JSON configuration.
-
-### 8.4 Quick run
-
-```bash
-python scripts/train.py \
-  --train data/train.xlsx \
-  --test data/test.xlsx \
-  --dataset-name YOUR_DATASET_NAME \
-  --model-pair falcon-7b \
-  --small-grid
-```
-
-`--small-grid` reduces the Random Forest hyperparameter search for smoke tests; it is not a substitute for the full experimental setup.
-
 ## 9. Command-line arguments
 
 | Argument | Default | Description |
@@ -235,15 +192,8 @@ python scripts/train.py \
 | `--seeds` | `42 52 62 72 82` | Random seeds. |
 | `--small-grid` | Off | Use reduced hyperparameter grid. |
 
-## 10. Cache and reproducibility
 
-Feature caches are stored in a configuration-specific subdirectory. The cache identity incorporates dataset name, observer ID, performer ID, both thresholds, maximum token length, and hashes of the train and test data. This prevents accidental reuse of features after changing the dataset, model pair, thresholds, or data contents.
-
-If you modify feature-extraction code itself, clear the relevant cache directory before rerunning, because code-version changes are not automatically included in the cache key.
-
-The experiment should record at least: dataset version and split, model IDs, thresholds, maximum block token length, model precision, hardware, random seeds, and package versions.
-
-## 11. Outputs
+## 10. Outputs
 
 The pipeline writes to `--output-dir`:
 
@@ -252,22 +202,4 @@ The pipeline writes to `--output-dir`:
 
 Mean and standard deviation across seeds are printed at the end.
 
-## 12. Binoculars as a standalone component
 
-Pass an explicit calibrated threshold when constructing the detector:
-
-```python
-from ai_text_detection.binoculars import Binoculars
-
-bino = Binoculars(
-    observer_name_or_path="google/gemma-3-4b-pt",
-    performer_name_or_path="google/gemma-3-4b-it",
-    threshold=YOUR_CALIBRATED_THRESHOLD,
-)
-
-score = bino.compute_score("A sample text to analyse.")
-prediction = bino.predict("A sample text to analyse.")
-print(score, prediction)
-```
-
-The old `mode="low-fpr"` and `mode="accuracy"` arguments remain only for backward compatibility with the original Falcon thresholds. For experiments with other model pairs or datasets, pass an explicit calibrated `threshold`.
