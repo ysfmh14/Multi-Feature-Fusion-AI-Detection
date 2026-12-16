@@ -1,0 +1,17 @@
+{
+  "description": "Replace null values with thresholds calibrated on validation data for each dataset and observer/performer pair.",
+  "datasets": {
+    "YOUR_DATASET_NAME": {
+      "pairs": {
+        "tiiuae/falcon-7b||tiiuae/falcon-7b-instruct": {
+          "binoculars_threshold": null,
+          "block_threshold": null
+        },
+        "google/gemma-3-4b-pt||google/gemma-3-4b-it": {
+          "binoculars_threshold": null,
+          "block_threshold": null
+        }
+      }
+    }
+  }
+}

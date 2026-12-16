@@ -1,0 +1,13 @@
+{
+  "description": "Named observer/performer model pairs. You can add any compatible pair.",
+  "pairs": {
+    "falcon-7b": {
+      "observer": "tiiuae/falcon-7b",
+      "performer": "tiiuae/falcon-7b-instruct"
+    },
+    "gemma3-4b": {
+      "observer": "google/gemma-3-4b-pt",
+      "performer": "google/gemma-3-4b-it"
+    }
+  }
+}
