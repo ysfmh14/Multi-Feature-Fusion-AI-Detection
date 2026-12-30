@@ -203,3 +203,56 @@ The pipeline writes to `--output-dir`:
 Mean and standard deviation across seeds are printed at the end.
 
 
+## 11. Data generation prompts
+
+The synthetic texts were generated from the original human-written texts with Llama-3.1-8B and Mistral-7B. Text in braces is replaced at runtime.
+
+### AI class (full rewriting)
+
+```text
+Rewrite the following text as if it were written independently by another person.
+
+Requirements:
+- Keep the same general topic and meaning.
+- Use different wording and sentence structures.
+- Slightly modify details, examples, or expressions when appropriate.
+- Make the text look naturally written by a different author.
+- Do not mention that the text was rewritten.
+- Return only the rewritten text.
+
+Text:
+{text}
+
+Rewritten version:
+```
+
+### Human-AI class (approximately 50% of sentences rewritten)
+
+```text
+Here is a full text for context:
+
+"""{full_text}"""
+
+Rewrite the following text according to these rules:
+
+1. Keep approximately 50% of the original sentences completely unchanged.
+2. Rewrite the remaining approximately 50% of the sentences naturally.
+3. Use different vocabulary and sentence structures for rewritten sentences.
+4. Preserve the original order of all sentences.
+5. Do not merge sentences.
+6. Do not split sentences.
+7. Do not remove sentences.
+8. Do not add new sentences.
+9. Preserve the original meaning and factual information.
+10. Keep the text fluent and naturally written.
+11. Do not mention that the text was rewritten.
+12. Return ONLY the final rewritten text.
+13. Do not provide explanations or comments.
+
+text to rewrite:
+{sentence}
+```
+
+The sentences to rewrite are selected by the LLM itself, following the instructions above.
+
+
