@@ -14,7 +14,7 @@ Large language models (LLMs) can generate realistic and coherent text, raising c
 
 ## 2. Framework
 
-![Description de l'image](framework.png)
+![Description de l'image](Figure_MFF-2.png)
 
 ## 3. Repository structure
 
